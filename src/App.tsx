@@ -1,23 +1,39 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import GameOver from "./components/gameover"
 import Questions from "./components/questioncards"
 import Start from "./components/start"
 import type { GameState } from "./type/quiz";
 import { QUESTIONS } from "./data/questions";
+import Timer from "./components/timer";
 
 function App() {
   const [gamestate, setGameState] = useState<GameState>("start");
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState<number>(0);
   const [score, setSCore] = useState<number>(0);
+  const [timeleft, settimeleft] = useState<number>(10)
+
+  useEffect(() => {
+    let timer: number;
+    if(gamestate==="playing" && timeleft > 0){
+      timer = setInterval(()=>{
+        settimeleft((prev)=> prev - 1);
+      }, 1000)
+    }
+    else if(timeleft === 0 && gamestate === "playing"){
+      setGameState("end");
+    }
+    return () => clearInterval(timer);
+  }, [timeleft, gamestate])
+  
 
   const handleStart = () =>{
-    setCurrentQuestion(0);
-    setSelectedAnswer(null);
     setGameState("playing");
-
+    settimeleft(10)
+    setCurrentQuestion(0);
+    setSCore(0);
+    setSelectedAnswer(null);
   }
-
 
   const handleAnswer = (index: number): void =>{
     setSelectedAnswer(index);
@@ -37,12 +53,15 @@ function App() {
       }, 1200);
   }
 
+  
+
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
     <div className="max-w-xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
       {gamestate === "start" && <Start onStart={handleStart} /> }
       {gamestate === "playing" && (
         <div className="p-8">
+          <Timer timeleft={timeleft}/>
           <Questions question={QUESTIONS[currentQuestion]} 
           onAnswerSelect={handleAnswer}
           selectedAnswer={selectedAnswer}
