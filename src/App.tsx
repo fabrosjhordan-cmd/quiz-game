@@ -41,14 +41,14 @@ function App() {
 
   const handleAnswer = (index: number): void =>{
     setSelectedAnswer(index);
-    const isCorrect = index === QUESTIONS[currentQuestion].correct;
+    const isCorrect = index === questionaire[currentQuestion].correct;
 
       if(isCorrect) {
         setSCore((prev) => prev+1);
       }
 
       setTimeout(() => {
-        if(currentQuestion < QUESTIONS.length -1){
+        if(currentQuestion < questionaire.length -1){
           setCurrentQuestion((prev) => prev +1);
           setSelectedAnswer(null);
         }else{
@@ -65,7 +65,6 @@ function App() {
         <div className="p-8">
           <Timer timeleft={timeleft}/>
           <Questions 
-          
           question={questionaire[currentQuestion]} 
           onAnswerSelect={handleAnswer}
           selectedAnswer={selectedAnswer}
