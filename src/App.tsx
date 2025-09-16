@@ -8,14 +8,25 @@ import { QUESTIONS } from "./data/questions";
 function App() {
   const [gamestate, setGameState] = useState<GameState>("start");
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [currentQuestion, setCurrentQuestion] = useState<number>(0)
+  const [currentQuestion, setCurrentQuestion] = useState<number>(0);
+  const [score, setSCore] = useState<number>(0);
 
   const handleStart = () =>{
-    setGameState("playing");  
+    setCurrentQuestion(0);
+    setSelectedAnswer(null);
+    setGameState("playing");
+
   }
+
 
   const handleAnswer = (index: number): void =>{
     setSelectedAnswer(index);
+    const isCorrect = index === QUESTIONS[currentQuestion].correct;
+
+      if(isCorrect) {
+        setSCore((prev) => prev+1);
+      }
+
       setTimeout(() => {
         if(currentQuestion < QUESTIONS.length -1){
           setCurrentQuestion((prev) => prev +1);
@@ -38,9 +49,12 @@ function App() {
           totalQuestion = {QUESTIONS.length}
           currentQuestion = {currentQuestion}
           />
+          <div className="mt-6 text-center text-gray-600">
+            Score: {score} / {QUESTIONS.length}
+          </div>
         </div>
       )}
-      {gamestate === "end" && <GameOver />}
+      {gamestate === "end" && <GameOver score={score} totalQuestions={QUESTIONS.length} onRestart={handleStart}/>}
     </div>
    </div>
   )

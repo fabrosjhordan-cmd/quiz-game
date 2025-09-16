@@ -1,7 +1,26 @@
-import React from 'react'
+import { Trophy } from 'lucide-react'
+import { QUESTIONS } from '../data/questions';
 
-export default function GameOver() {
+interface GameOverProps {
+  onRestart: () => void;
+  score: number;
+  totalQuestions: number
+}
+
+export default function GameOver({onRestart, score, totalQuestions}: GameOverProps) {
+  const percentage = Math.round((score / totalQuestions) * 100);
   return (
-    <div>GameOver</div>
+    <div className="p-8 text-center">
+      <Trophy className='w-16 h-16 mx-auto text-yellow-500 mb-4'/>
+      <p className='text-lg text-gray-600'>
+        Final Score: {score}/{totalQuestions}
+      </p>
+      <p className='mt-2 text-gray-500'>({percentage}% correct)</p>
+      <button 
+      onClick={onRestart}
+      className='mt-6 inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition:colors='>
+        Play Again
+      </button>
+    </div>
   )
 }
