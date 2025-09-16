@@ -51,6 +51,4 @@ export const QUESTIONS: Question[] = [
         options: ["git clone", "git pull", "git push", "git commit"],
         correct: 2
     },
-    
-    
     ]

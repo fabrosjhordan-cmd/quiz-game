@@ -1,5 +1,4 @@
 import { Trophy } from 'lucide-react'
-import { QUESTIONS } from '../data/questions';
 
 interface GameOverProps {
   onRestart: () => void;

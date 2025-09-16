@@ -10,8 +10,9 @@ function App() {
   const [gamestate, setGameState] = useState<GameState>("start");
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState<number>(0);
+  const [questionaire, setQuestionaire] = useState<any>([]);
   const [score, setSCore] = useState<number>(0);
-  const [timeleft, settimeleft] = useState<number>(10)
+  const [timeleft, settimeleft] = useState<number>(10);
 
   useEffect(() => {
     let timer: number;
@@ -28,6 +29,9 @@ function App() {
   
 
   const handleStart = () =>{
+    const randomize = [...QUESTIONS].sort(()=>0.5 - Math.random());
+    const selectedQuestionaire = randomize.slice(0,5);
+    setQuestionaire(selectedQuestionaire);
     setGameState("playing");
     settimeleft(10)
     setCurrentQuestion(0);
@@ -53,8 +57,6 @@ function App() {
       }, 1200);
   }
 
-  
-
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
     <div className="max-w-xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
@@ -62,18 +64,20 @@ function App() {
       {gamestate === "playing" && (
         <div className="p-8">
           <Timer timeleft={timeleft}/>
-          <Questions question={QUESTIONS[currentQuestion]} 
+          <Questions 
+          
+          question={questionaire[currentQuestion]} 
           onAnswerSelect={handleAnswer}
           selectedAnswer={selectedAnswer}
-          totalQuestion = {QUESTIONS.length}
+          totalQuestion = {questionaire.length}
           currentQuestion = {currentQuestion}
           />
           <div className="mt-6 text-center text-gray-600">
-            Score: {score} / {QUESTIONS.length}
+            Score: {score} / {questionaire.length}
           </div>
         </div>
       )}
-      {gamestate === "end" && <GameOver score={score} totalQuestions={QUESTIONS.length} onRestart={handleStart}/>}
+      {gamestate === "end" && <GameOver score={score} totalQuestions={questionaire.length} onRestart={handleStart}/>}
     </div>
    </div>
   )

@@ -1,6 +1,6 @@
 
 import { CheckCircle, XCircle } from "lucide-react";
-import type { Question } from "../type/quiz"
+import type { Question } from "../type/quiz";
 
 interface QuestionCardProps{
   question: Question;
@@ -11,6 +11,8 @@ interface QuestionCardProps{
 }
 
 export default function Questions({question, selectedAnswer, onAnswerSelect, totalQuestion, currentQuestion}: QuestionCardProps) {
+  
+
   const getButtonClass = (index: number): string =>{
     if (selectedAnswer === null) return "hover:bg-gray-100";
     if (index === question.correct) return "bg-green-100 border-green-500";
