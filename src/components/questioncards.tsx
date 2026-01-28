@@ -1,6 +1,7 @@
 
 import { CheckCircle, XCircle } from "lucide-react";
 import type { Question } from "../type/quiz";
+import { useEffect } from "react";
 
 interface QuestionCardProps{
   question: Question;
@@ -8,17 +9,17 @@ interface QuestionCardProps{
   onAnswerSelect: (index: number) => void;
   totalQuestion: number;
   currentQuestion: number;
+
 }
 
 export default function Questions({question, selectedAnswer, onAnswerSelect, totalQuestion, currentQuestion}: QuestionCardProps) {
-  
-
   const getButtonClass = (index: number): string =>{
     if (selectedAnswer === null) return "hover:bg-gray-100";
     if (index === question.correct) return "bg-green-100 border-green-500";
     if (selectedAnswer === index) return "bg-red-100 border-red-500";
     return "opacity-50"
   }
+
   return (
     <div>
       <h2 className="text-xl font-semibold text-gray-800 mb-2">
