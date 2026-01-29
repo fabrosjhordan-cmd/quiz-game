@@ -1,6 +1,4 @@
 import { ClipboardList, Play } from "lucide-react";
-import { useEffect } from "react";
-
 interface StartProps {
     onStart: () => void;
     name: string;

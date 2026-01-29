@@ -1,7 +1,6 @@
 import { ClipboardList, Pencil, RotateCcw, Trophy } from 'lucide-react'
 import { useEffect } from 'react';
 import type { GameState } from '../type/quiz';
-import type { Scores } from '../App';
 
 interface GameOverProps {
   onRestart: () => void;

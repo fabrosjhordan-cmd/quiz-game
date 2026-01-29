@@ -10,7 +10,6 @@ export const ListOfScores = ({listOfScores} : ScoreProps) =>{
     const [currentPage, setCurrentPage] = useState(1);
     const [active, setAcitve] = useState(0);
     const numberedPages : any[] = [];
-    const sliceNumberedPages : any[] = [];
 
     const lastItemIndex = currentPage * itemsPerPage
     const firstItemIndex = lastItemIndex - itemsPerPage
