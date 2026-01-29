@@ -1,7 +1,6 @@
 
 import { CheckCircle, XCircle } from "lucide-react";
 import type { Question } from "../type/quiz";
-import { useEffect } from "react";
 
 interface QuestionCardProps{
   question: Question;

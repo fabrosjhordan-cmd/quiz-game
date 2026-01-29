@@ -5,8 +5,10 @@ import Start from "./components/start"
 import type { GameState } from "./type/quiz";
 import { QUESTIONS } from "./data/questions";
 import Timer from "./components/timer";
+import { ListOfScores } from "./components/ListOfScores";
+import { Loader } from "lucide-react";
 
-type Scores = {
+export type Scores = {
   name: string
   score: number
 }
@@ -19,7 +21,8 @@ function App() {
   const [questionaire, setQuestionaire] = useState<any>([]);
   const [score, setSCore] = useState<number>(0);
   const [timeleft, settimeleft] = useState<number>(30);
-
+  const [isScoresOpen, setIsScoresOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [listOfScores, setListOfScores] = useState<Scores[]>(() =>{
     const storedScores = localStorage.getItem('scores');
     return storedScores ? JSON.parse(storedScores) : [];
@@ -27,7 +30,6 @@ function App() {
 
   useEffect(()=>{
     localStorage.setItem('scores', JSON.stringify(listOfScores));
-    // console.log(listOfScores);
   }, [listOfScores])
 
   useEffect(() => {
@@ -39,18 +41,14 @@ function App() {
     }
     else if(timeleft === 0 && gamestate === "playing"){
       setGameState("end");
-      
     }
-    if(gamestate === 'end'){
+    if(gamestate === 'end' && name.trim() !== ''){
       setListOfScores(prev => [...prev, {name, score}]);
     }
+    setIsScoresOpen(false)
     return () => clearInterval(timer);
-    
   }, [timeleft, gamestate])
 
-  const showScores = () =>{
-    // return <div>{storeScores.map}</div>
-  }
 
   const handleStart = () =>{
     const randomize = [...QUESTIONS].sort(()=>0.5 - Math.random());
@@ -84,7 +82,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
     <div className="max-w-xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
-      {gamestate === "start" && <Start onStart={handleStart} showScores={showScores} name={name} setName={setName} /> }
+      {gamestate === "start" && <Start onStart={handleStart} name={name} setName={setName} isScoresOpen={isScoresOpen} setIsScoresOpen={setIsScoresOpen} setLoading={setLoading} />}
       {gamestate === "playing" && (
         <div className="p-8">
           <Timer timeleft={timeleft}/>
@@ -106,7 +104,13 @@ function App() {
           <button onClick={()=>setGameState('start')} className="w-full py-2 border rounded-xl mt-2 bg-blue-700 text-white hover:bg-blue-600 hover:cursor-pointer">Restart</button>
         </div>
       )}
-      {gamestate === "end" && <GameOver name={name} setName={setName} score={score} totalQuestions={questionaire.length} onRestart={handleStart} setGameState={setGameState}/>}
+      {gamestate === "end" && <GameOver name={name} setName={setName} score={score} totalQuestions={questionaire.length} onRestart={handleStart} setGameState={setGameState} isScoresOpen={isScoresOpen} setIsScoresOpen={setIsScoresOpen} setLoading={setLoading}/>}
+      {gamestate === 'start' && isScoresOpen || gamestate === 'end' && isScoresOpen ? <ListOfScores listOfScores={listOfScores}/> : ''}
+      {loading && 
+        <div className="flex items-center justify-center py-9 w-full">
+          <Loader className="w-5 h-5 animate-spin infinite"/>
+        </div>
+      }
     </div>
    </div>
   )
